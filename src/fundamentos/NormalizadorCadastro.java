@@ -6,11 +6,8 @@ public class NormalizadorCadastro {
 
   public static void main(String[] args) {
     Scanner leitor = new Scanner(System.in);
-    String nome = solicitarNome(leitor);
-    String email = solicitarEmail(leitor);
-
-    nome = nome.toUpperCase();
-    email = email.toLowerCase();
+    String nome = solicitarNome(leitor).toUpperCase();
+    String email = solicitarEmail(leitor).toLowerCase();
 
     System.out.println("Nome de usuário: " + nome);
     System.out.println("E-mail de usuário: " + email);
@@ -20,10 +17,10 @@ public class NormalizadorCadastro {
 
   public static String solicitarNome(Scanner leitor) {
     String nome = "";
-    while (nome.equals("")) {
+    while (nome.isEmpty()) {
       System.out.print("Digite seu nome: ");
-      nome = leitor.nextLine().strip().toLowerCase();
-      if (nome.equals("")) {
+      nome = leitor.nextLine().strip();
+      if (nome.isEmpty()) {
         System.out.println("Erro: O nome não pode ser vazio!");
       }
     }
@@ -32,10 +29,10 @@ public class NormalizadorCadastro {
 
   public static String solicitarEmail(Scanner leitor) {
     String email = "";
-    while (email.equals("") || !email.contains("@")) {
+    while (email.isEmpty() || !email.contains("@")) {
       System.out.print("Digite seu email: ");
       email = leitor.nextLine().strip();
-      if (email.equals("")) {
+      if (email.isEmpty()) {
         System.out.println("Erro: O e-mail não pode ser vazio!");
       } else if (!email.contains("@")) {
         System.out.println("Erro: E-mail inválido!");
