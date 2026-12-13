@@ -15,7 +15,7 @@ public class CaixaEletronicoApp {
       opcao = leitor.nextInt();
 
       switch (opcao) {
-        case 1 -> System.out.println("Saldo atual: " + saldo);
+        case 1 -> System.out.println("Saldo atual: " + String.format("%.2f", saldo));
         case 2 -> {
           double valor = lerValor(leitor, "Digite o valor para depositar: ");
           saldo = OperacoesBancarias.depositar(saldo, valor);
@@ -25,10 +25,9 @@ public class CaixaEletronicoApp {
           saldo = OperacoesBancarias.sacar(saldo, valor);
         }
         case 4 -> {
-          // nextLine para limpar o Enter não entendi muito bem...
           leitor.nextLine();
           System.out.print("Digite a chave PIX: ");
-          String chavePix = leitor.nextLine().strip();
+          String chavePix = leitor.nextLine();
           double valor = lerValor(leitor, "Digite o valor para transferir: ");
           saldo = OperacoesBancarias.transferirViaPix(saldo, valor, chavePix);
         }

@@ -4,39 +4,42 @@ public class OperacoesBancarias {
 
   public static double depositar(double saldoAtual, double valor) {
     if (valor <= 0) {
-      System.out.println("Valor de depósito inválido!");
+      System.out.println("Valor inválido! Digite um valor maior que zero.");
       return saldoAtual;
     }
     return valor + saldoAtual;
   }
 
   public static double sacar(double saldoAtual, double valor) {
-    if (valor <= 0) {
-      System.out.println("Valor de saque inválido!");
-      return saldoAtual;
-    }
-    if (valor > saldoAtual) {
-      System.out.println("Saldo insuficiente!");
+    if (!validarOperacaoFinanceira(saldoAtual, valor)) {
       return saldoAtual;
     }
     return saldoAtual - valor;
   }
 
   public static double transferirViaPix(double saldoAtual, double valor, String chavePix) {
-    if (chavePix.isEmpty()) {
+    if (chavePix == null || chavePix.isBlank()) {
       System.out.println("Por favor digite um chave PIX válida!");
       return saldoAtual;
     }
-    if (valor <= 0) {
-      System.out.println("Valor de PIX inválido!");
-      return saldoAtual;
-    }
-    if (valor > saldoAtual) {
-      System.out.println("Saldo insuficiente!");
+    if (!validarOperacaoFinanceira(saldoAtual, valor)) {
       return saldoAtual;
     }
 
     System.out.println("PIX enviado para " + chavePix);
     return saldoAtual - valor;
+  }
+
+  private static boolean validarOperacaoFinanceira(double saldoAtual, double valor) {
+    if (valor <= 0) {
+      System.out.println("Valor inválido! Digite um valor maior que zero.");
+      return false;
+    }
+    if (valor > saldoAtual) {
+      System.out.println("Saldo insuficiente!");
+      return false;
+
+    }
+    return true;
   }
 }
