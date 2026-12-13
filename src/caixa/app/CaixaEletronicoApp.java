@@ -15,7 +15,7 @@ public class CaixaEletronicoApp {
       opcao = leitor.nextInt();
 
       switch (opcao) {
-        case 1 -> System.out.println("Saldo atual: " + String.format("%.2f", saldo));
+        case 1 -> System.out.println("Saldo atual: R$" + String.format("%.2f", saldo));
         case 2 -> {
           double valor = lerValor(leitor, "Digite o valor para depositar: ");
           saldo = OperacoesBancarias.depositar(saldo, valor);

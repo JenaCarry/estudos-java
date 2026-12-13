@@ -22,6 +22,7 @@ public class OperacoesBancarias {
       System.out.println("Por favor digite um chave PIX válida!");
       return saldoAtual;
     }
+    chavePix = chavePix.strip();
     if (!validarOperacaoFinanceira(saldoAtual, valor)) {
       return saldoAtual;
     }
